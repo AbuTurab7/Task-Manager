@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <link
+      rel="shortcut icon"
+      href="https://cdn.dribbble.com/userupload/23552221/file/original-102dacce4d56ed0f97ec8780fc7b6512.jpg"
+      type="image/x-icon"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
+      integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <main>
+      <section id="container">
+        <header>
+          <div id="pipeline-show-container">
+            <p>
+              <i class="fa-solid fa-diagram-project"></i><span> View Pipeline</span>
+            </p>
+          </div>
+          <div id="dark-mode-container">
+            <p><i class="fa-regular fa-moon"></i><span> Dark Mode</span></p>
+          </div>
+          <div id="title-container">
+            <div id="title-top">
+              <div id="title-logo">
+                <i class="fa-regular fa-clipboard"></i>
+              </div>
+              <h2>Task Manager</h2>
+            </div>
+            <div id="title-bottom">
+              <p>Organize your tasks and get things done</p>
+            </div>
+          </div>
+        </header>
+        <section id="input-section">
+          <div id="text-input-container">
+            <input
+              type="text"
+              required
+              value=""
+              placeholder="What do you want to add?"
+            />
+            <i class="fa-solid fa-pencil"></i>
+          </div>
+          <div id="select-container">
+            <i class="fa-solid fa-tag"></i>
+            <select id="category-dropdown" required>
+              <option value="" disabled selected hidden>Category</option>
+              <option value="work">Work</option>
+              <option value="personal">Personal</option>
+              <option value="study">Study</option>
+              <option value="shopping">Shopping</option>
+            </select>
+          </div>
+          <div id="add-task-btn">
+            <span>+</span>
+            <p>Add Task</p>
+          </div>
+        </section>
+        <section id="main-section">
+          <div id="filter-container">
+            <div id="all" class="all" data-category="all">
+              <i class="fa-solid fa-sliders"></i>
+              <p class="all">All</p>
+            </div>
+            <div class="filter work" data-category="work">
+              <i class="fa-solid fa-circle work"></i>
+              <p class="work">Work</p>
+            </div>
+            <div class="filter personal" data-category="personal">
+              <i class="fa-solid fa-circle personal"></i>
+              <p class="personal">Personal</p>
+            </div>
+            <div class="filter study" data-category="study">
+              <i class="fa-solid fa-circle study"></i>
+              <p class="study">Study</p>
+            </div>
+            <div class="filter shopping" data-category="shopping">
+              <i class="fa-solid fa-circle shopping"></i>
+              <p class="shopping">Shopping</p>
+            </div>
+          </div>
+          <ul id="tasks-container"></ul>
+        </section>
+        <p id="footer-text">Stay productive, stay awesome!</p>
+      </section>
+
+      <!--Rendering Pipeline Section -->
+      <section id="pipeline-section">
+        <div id="pipeline-close-btn">
+          <i class="fa-solid fa-xmark"></i>
+        </div>
+        <h5 id="pipeline-title">Browser Rendering Pipeline</h5>
+        <div id="pipeline-flow">
+          <div class="pipeline-branch">
+            <div class="pipeline-box">
+              <p class="box-title">HTML</p>
+              <p class="box-desc">The raw markup file the browser receives.</p>
+            </div>
+            <i class="fa-solid fa-arrow-down pipeline-arrow"></i>
+            <div class="pipeline-box">
+              <p class="box-title">Parsing</p>
+              <p class="box-desc">
+                Proccess in which browser parses the raw html to build DOM tree.
+              </p>
+            </div>
+            <i class="fa-solid fa-arrow-down pipeline-arrow"></i>
+            <div class="pipeline-box">
+              <p class="box-title">Tokenization</p>
+              <p class="box-desc">
+                Process in which browser break down raw html into small
+                meaningful chunks.
+              </p>
+            </div>
+            <i class="fa-solid fa-arrow-down pipeline-arrow"></i>
+            <div class="pipeline-box highlight">
+              <p class="box-title">DOM Tree</p>
+              <p class="box-desc">
+                Tokens are converted into a tree of objects representing the
+                page's structure, which js can access and modify.
+              </p>
+            </div>
+          </div>
+          <div class="pipeline-branch">
+            <div class="pipeline-box">
+              <p class="box-title">CSS</p>
+              <p class="box-desc">
+                A stylesheet defines how elements will look.
+              </p>
+            </div>
+            <i class="fa-solid fa-arrow-down pipeline-arrow"></i>
+            <div class="pipeline-box highlight">
+              <p class="box-title">CSSOM Tree</p>
+              <p class="box-desc">
+                Browser parses CSS into a tree similar in structure to DOM
+              </p>
+            </div>
+          </div>
+        </div>
+        <i
+          class="fa-solid fa-arrow-down pipeline-arrow pipeline-merge-arrow"
+        ></i>
+        <div class="pipeline-box final">
+          <p class="box-title">DOM Tree + CSSOM Tree -> Render Tree</p>
+          <p class="box-desc">
+            The browser combines both trees to know both structure and style.
+          </p>
+          <p class="box-desc">
+            The final tree containing only the visible elements with their
+            computed styles, used to actually paint pixels on screen.
+          </p>
+        </div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
