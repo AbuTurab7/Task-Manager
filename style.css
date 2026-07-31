@@ -223,14 +223,7 @@ header {
   font-size: var(--tertiary-font-size);
 }
 #filter-container > #all {
-  /* padding: 0.5rem;
-  display: flex;
-  align-items: center; */
-  /* gap: 0.3rem; */
-  /* box-shadow: var(--box-shadow); */
   color: #6191f3;
-  /* cursor: pointer;
-  border-radius: var(--border-radius); */
 }
 #all > i {
   margin-top: 1px;
