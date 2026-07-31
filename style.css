@@ -223,14 +223,14 @@ header {
   font-size: var(--tertiary-font-size);
 }
 #filter-container > #all {
-  padding: 0.5rem;
+  /* padding: 0.5rem;
   display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  box-shadow: var(--box-shadow);
+  align-items: center; */
+  /* gap: 0.3rem; */
+  /* box-shadow: var(--box-shadow); */
   color: #6191f3;
-  cursor: pointer;
-  border-radius: var(--border-radius);
+  /* cursor: pointer;
+  border-radius: var(--border-radius); */
 }
 #all > i {
   margin-top: 1px;
@@ -241,23 +241,35 @@ header {
   gap: 0.5rem;
   font-size: var(--tertiary-font-size);
   cursor: pointer;
+  padding: 0.5rem;
+  border-radius: var(--border-radius);
+}
+.active-filter{
+  box-shadow: var(--box-shadow);
 }
 .filter i {
   font-size: 5px;
 }
+#all > i {
+  margin-top: 1px;
+  font-size: 12px;
+}
 .filter p {
   opacity: 0.5;
 }
-.filter[data-category="work"] > i {
+#all>p{
+  opacity: 1;
+}
+.filter[data-category="Work"] > i {
   color: #5e8ff5;
 }
-.filter[data-category="personal"] > i {
+.filter[data-category="Personal"] > i {
   color: #60b366;
 }
-.filter[data-category="study"] > i {
+.filter[data-category="Study"] > i {
   color: #9348ec;
 }
-.filter[data-category="shopping"] > i {
+.filter[data-category="Shopping"] > i {
   color: #eca15b;
 }
 #tasks-container {

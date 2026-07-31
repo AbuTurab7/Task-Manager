@@ -11,7 +11,6 @@ const tasksContainer = document.querySelector("#tasks-container");
 const filterContainer = document.querySelector("#filter-container");
 let theme = localStorage.getItem("theme") || "light";
 
-
 // Definition:
 // Event propagation is feature of js that shows how an event travels in document object model (DOM) when an event like click occurs.
 // In simple words it shows the direction of event travels.
@@ -19,10 +18,9 @@ let theme = localStorage.getItem("theme") || "light";
 // Diffrence:
 // In Event bubbling direction of event is from target element to root.
 // In Event capturing direction of event is from root to target element.
-// In bubling child handlers execute before parent handlers. 
-// On the other hand in capturing parent handlers execute before child handlers. 
+// In bubling child handlers execute before parent handlers.
+// On the other hand in capturing parent handlers execute before child handlers.
 // Event bubling is on by default and capturing has to set explicitly using (capture : true).
-
 
 // Event Propagation demonstration: Grandparent (tasks container)
 // Bubbling : executes last, after parent and child.
@@ -31,9 +29,13 @@ tasksContainer.addEventListener("click", () => {
 });
 
 // Capturing : executes first, before parent and child.
-tasksContainer.addEventListener("click", () => {
-  console.log("Capturing -> Grandparent (tasksContainer)");
-}, true); // capture = true
+tasksContainer.addEventListener(
+  "click",
+  () => {
+    console.log("Capturing -> Grandparent (tasksContainer)");
+  },
+  true,
+); // capture = true
 
 function loadData() {
   let savedData = localStorage.getItem("data");
@@ -82,18 +84,31 @@ function createTask(value, category) {
   task.addEventListener("click", () => {
     console.log("Bubbling -> Parent (task)");
   });
-  task.addEventListener("click", () => {
-    console.log("Capturing -> Parent (task)");
-  }, true); // capture = true
+  task.addEventListener(
+    "click",
+    () => {
+      console.log("Capturing -> Parent (task)");
+    },
+    true,
+  ); // capture = true
 
   // Event propagation demonstration: Child (delete button)
   const deleteBtnContainer = task.querySelector(".task-delete-btn-container");
   deleteBtnContainer.addEventListener("click", () => {
     console.log("Bubbling -> Child (delete button)");
   });
-  deleteBtnContainer.addEventListener("click", () => {
-    console.log("Capturing -> Child (delete button)");
-  }, true); // capture = true
+  deleteBtnContainer.addEventListener(
+    "click",
+    () => {
+      console.log("Capturing -> Child (delete button)");
+    },
+    true,
+  ); // capture = true
+  applyFilter(
+    tasksContainer.querySelectorAll(".task"),
+    "All",
+    filterContainer.querySelector(".All"),
+  );
 
   setData();
 }
@@ -102,8 +117,8 @@ function checkTask(task) {
   let taskCheck = task.querySelector(".task-check-container");
   let tick = taskCheck.querySelector(".tick");
   let taskText = task.querySelector(".task-text");
-  let isChecked = task.dataset.status === "completed" ? true  : false;
-  taskCheck.classList.toggle("checked" , !isChecked);
+  let isChecked = task.dataset.status === "completed" ? true : false;
+  taskCheck.classList.toggle("checked", !isChecked);
   tick.style.display = isChecked ? "none" : "block";
   taskText.style.textDecoration = isChecked ? "none" : "line-through";
   task.dataset.status = isChecked ? "inComplete" : "completed";
@@ -122,14 +137,27 @@ function deleteTask(task) {
   setData();
 }
 
-function applyFilter(task, category) {
-  let taskArray = [...task];
+function applyFilter(tasks, category, activeFilter) {
+  console.log(category);
+  console.log(activeFilter);
+
+  let filters = filterContainer.querySelectorAll(".filter");
+
+  filters.forEach((filter) => {
+    filter.classList.remove("active-filter");
+  });
+
+  activeFilter.classList.add("active-filter");
+
+  let taskArray = [...tasks];
   taskArray.forEach((t) => {
     t.style.display = "flex";
   });
-  if (category === "all") {
+
+  if (category === "All") {
     return;
   }
+
   let newTaskArray = taskArray.filter(
     (task) => !task.classList.contains(category),
   );
@@ -146,28 +174,27 @@ themeBtn.addEventListener("click", () => {
   applyTheme(currentTheme === "dark" ? "light" : "dark");
 });
 
-viewPipelineBtn.addEventListener("click" , () => {
+viewPipelineBtn.addEventListener("click", () => {
   mainContainer.style.display = "none";
   pipelineContainer.style.display = "flex";
 });
-closePipelineBtn.addEventListener("click" , () => {
+closePipelineBtn.addEventListener("click", () => {
   mainContainer.style.display = "flex";
   pipelineContainer.style.display = "none";
 });
 
 addBtn.addEventListener("click", () => {
-
-  // .value is the live DOM property , shows whatever the user has just typed in input. 
+  // .value is the live DOM property , shows whatever the user has just typed in input.
   // .value updates dynamically as the user types.
   console.log(input.value);
   // .getAttribute("value") is the original value attribute given in html.
   // .getAttribute("value") shows the value attribute exactly as it was written in html input tag.
   // .getAttribute("value") has static value , which does not change in real time and stays contant.
   console.log(input.getAttribute("value"));
-  // We use .value instead of .getAttribute("value") to read what the user has typed, since .value shows the live input. 
-  // Logging .value will print whatever the user has typed, 
+  // We use .value instead of .getAttribute("value") to read what the user has typed, since .value shows the live input.
+  // Logging .value will print whatever the user has typed,
   // while .getAttribute("value") will print an empty string as the value attribute is set to empty string in html.
-  
+
   if (input.value.trim() === "") {
     alert("Please write something first!");
     return;
@@ -179,8 +206,14 @@ addBtn.addEventListener("click", () => {
     editingTask.dataset.category = category.value;
     editingTask.querySelector(".task-text").textContent = input.value;
     editingTask.querySelector(".task-category").textContent = category.value;
-    editingTask.querySelector(".task-category-container").dataset.category = category.value;
+    editingTask.querySelector(".task-category-container").dataset.category =
+      category.value;
     editingTask = null;
+    applyFilter(
+      tasksContainer.querySelectorAll(".task"),
+      "All",
+      filterContainer.querySelector(".All"),
+    );
     setData();
   } else {
     createTask(input.value, category.value);
@@ -194,15 +227,20 @@ tasksContainer.addEventListener("click", (e) => {
     deleteTask(e.target.closest(".task"));
   } else if (e.target.classList.contains("task-edit-btn")) {
     editTask(e.target.closest(".task"));
-  } else if(e.target.closest(".task-check-container")) {
+  } else if (e.target.closest(".task-check-container")) {
     checkTask(e.target.closest(".task"));
   }
 });
 
 filterContainer.addEventListener("click", (e) => {
- let filterVal = e.target.closest("[data-category]");
- if(!filterVal){
-  return;
- }
- applyFilter(tasksContainer.querySelectorAll(".task"), filterVal.dataset.category );
+  let activeFilter = e.target.closest("[data-category]");
+  if (!activeFilter) {
+    return;
+  }
+
+  applyFilter(
+    tasksContainer.querySelectorAll(".task"),
+    activeFilter.dataset.category,
+    activeFilter,
+  );
 });
